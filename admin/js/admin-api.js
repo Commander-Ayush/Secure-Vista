@@ -1,8 +1,31 @@
 // TODO: point this at wherever the SecureVista backend is deployed
 const API_BASE = "http://localhost:8080";
 
+function isJwtExpired(token) {
+  if (!token || typeof token !== 'string') return true;
+  const parts = token.split('.');
+  if (parts.length !== 3) return false;
+  try {
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+    const payload = JSON.parse(atob(padded));
+    if (typeof payload.exp === 'number') {
+      return payload.exp * 1000 <= Date.now();
+    }
+    return false;
+  } catch (_) {
+    return true;
+  }
+}
+
 function getToken() {
-  return localStorage.getItem('sv_admin_token');
+  const token = localStorage.getItem('sv_admin_token');
+  if (!token) return null;
+  if (isJwtExpired(token)) {
+    clearToken();
+    return null;
+  }
+  return token;
 }
 
 function setToken(token) {
