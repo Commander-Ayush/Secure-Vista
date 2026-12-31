@@ -1,5 +1,5 @@
 // TODO: point this at wherever the SecureVista backend is deployed
-const API_BASE = "http://107.23.155.232";
+const API_BASE = "http://3.80.215.180";
 
 function getToken() {
   return localStorage.getItem('sv_admin_token');
