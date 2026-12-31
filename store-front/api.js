@@ -13,7 +13,7 @@
 // same three files (index2.html / style2.css / script.js / api.js) can
 // be deployed unmodified to any client domain the backend knows about.
 
-const API_BASE = "http://3.80.215.180"; // ← change to your VPS's real address
+const API_BASE = "https://3.80.215.180"; // ← change to your VPS's real address
 
 async function apiGet(path) {
     const res = await fetch(API_BASE + path);
